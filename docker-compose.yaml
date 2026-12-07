@@ -1,0 +1,10 @@
+services:
+  espn-scraper:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      # No proxy needed: ESPN answers your own connection. Leave this unset.
+      # - ESPN_PROXY=http://user:pass@host:port
