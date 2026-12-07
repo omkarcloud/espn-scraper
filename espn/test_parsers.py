@@ -297,6 +297,9 @@ def test_the_long_injury_comment_is_left_out_when_the_switch_is_off():
     report = parsers.parse_injuries(load("injuries_nba"), long_notes=False)
     assert all(row["long_comment"] is None for row in report["injuries"])
     assert report["injuries"][0]["short_comment"].startswith("Dort (shoulder)")
+    # the player's own notes carry the same long text: they are left out of every row
+    assert "Dort will end his evening" not in json.dumps(report)
+    assert all("notes" not in row["athlete"] for row in report["injuries"])
 
 
 def test_injuries_of_one_team_and_of_a_league_that_reports_none():

@@ -544,6 +544,10 @@ def injury_row(injury, team=None, long_notes=True):
     details = injury.get("details") if isinstance(injury.get("details"), dict) else {}
     fantasy = details.get("fantasyStatus") if isinstance(details.get("fantasyStatus"), dict) else {}
     athlete = athlete_ref(injury.get("athlete"))
+    if athlete:
+        # the player's `notes` repeat the short and the long comment below: the long one would slip
+        # past the config switch there
+        athlete.pop("notes", None)
     if athlete and athlete.get("team") is None and team:
         athlete["team"] = team
     return {
